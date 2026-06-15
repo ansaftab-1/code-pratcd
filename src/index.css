@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-color: #f9fafb;
+    --surface-color: #ffffff;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --border-color: #f3f4f6;
+  }
+  
+  [data-theme="dark"] {
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+  }
+  
+  [data-theme="ocean"] {
+    --bg-color: #082f49;
+    --surface-color: #0c4a6e;
+    --text-main: #e0f2fe;
+    --text-muted: #7dd3fc;
+    --border-color: #0369a1;
+  }
+  
+  [data-theme="sunset"] {
+    --bg-color: #4a044e;
+    --surface-color: #701a75;
+    --text-main: #fae8ff;
+    --text-muted: #f0abfc;
+    --border-color: #86198f;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 
+  Global magical overrides: 
+  Instead of replacing thousands of 'bg-white' or 'text-gray-900' classes individually across all your React files,
+  this dynamically overrides the specific hardcoded tailwind classes with our CSS variables globally when a theme is set!
+*/
+
+[data-theme]:not([data-theme="light"]) .bg-white { background-color: var(--surface-color) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme]:not([data-theme="light"]) .bg-gray-50 { background-color: var(--bg-color) !important; }
+[data-theme]:not([data-theme="light"]) .bg-gray-100 { background-color: var(--bg-color) !important; }
+
+[data-theme]:not([data-theme="light"]) .text-gray-900 { color: var(--text-main) !important; }
+[data-theme]:not([data-theme="light"]) .text-gray-800 { color: var(--text-main) !important; }
+[data-theme]:not([data-theme="light"]) .text-gray-600 { color: var(--text-muted) !important; }
+[data-theme]:not([data-theme="light"]) .text-gray-500 { color: var(--text-muted) !important; }
+[data-theme]:not([data-theme="light"]) .text-gray-400 { color: var(--text-muted) !important; }
+
+[data-theme]:not([data-theme="light"]) .border-gray-50 { border-color: var(--border-color) !important; }
+[data-theme]:not([data-theme="light"]) .border-gray-100 { border-color: var(--border-color) !important; }
+[data-theme]:not([data-theme="light"]) .border-gray-200 { border-color: var(--border-color) !important; }
